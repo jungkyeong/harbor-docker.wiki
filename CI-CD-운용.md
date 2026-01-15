@@ -8,6 +8,13 @@
 4. Sync (GitOps): ArgoCD가 Git 저장소의 YAML 파일 변경을 감지합니다.
 5. Deployment: ArgoCD가 Kubernetes 클러스터에 접속하여 "Git에 정의된 상태"로 앱을 업데이트(Apply)합니다
 
+1. 개발자가 GitLab에 코드 Push
+2. Jenkins가 빌드 → Harbor에 이미지 Push (backend:4)
+3. Jenkins가 Manifest 저장소에서 이미지 태그 업데이트 (backend:3 → backend:4)
+4. ArgoCD가 Manifest 변경 감지
+5. ArgoCD가 K8s에 새 이미지로 Deployment 업데이트
+6. Pod 재시작 → 새 버전 서비스 실행
+
 ## 구축 단계
 1. git 서버는 하나로 운영해도 되긴 하지만 보통 실무에서는 소스코드를 개발하는 개발용 git 저장소, 프로젝트를 관리하는 배포용 git 저장소 이렇게 2개를 운영함
 
