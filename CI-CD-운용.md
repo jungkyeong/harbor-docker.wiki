@@ -50,6 +50,10 @@
 - 프록시 캐시: off
 
 2. [Jenkins] Pipeline Job 생성
+- 만약 gitlab이 self sign 방식이라면 jenkins에서 적용 필요
+- Jenkins 관리 -> System -> Global properties
+- Environment variables 체크 후 이름에 "GIT_SSL_NO_VERIFY", 값에 "true"로 설정 후 save
+
 - Jenkins 접속 -> 새item 클릭
 - 프로젝트 이름: mybatis-db-pipeline
 - Pipeline 선택 후 다음으로
@@ -61,6 +65,7 @@
 - Credentials: 추가했던 credentials 선택
 - Branch Specifier: */main
 - Script Path: Jenkinsfile
+- Lightweight checkout 해제 (Jenkinsfile API로 가져오는 것이 아니라 git clone 후 가져옴)
 
 
 
