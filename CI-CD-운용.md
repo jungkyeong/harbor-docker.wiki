@@ -42,6 +42,27 @@
 - 배포용 저장소
 
 ### 4. 실행 전 사전 구성 사항
+1. [Harbor] 프로젝트 생성
+- Harbor 로그인 -> 프로젝트 -> 새 프로젝트
+- 프로젝트 이름: Jenkinsfile에서 설정했던 ID (ex. mybatis-harbor-cicd-test)
+- 엑세스 레벨: 공개 시, 누구나 이 프로젝트에 대하여 읽기 권한이 부여되며 docker login을 수행 안해도됨
+- 프로젝트 할당량 제한: -1
+- 프록시 캐시: off
+
+2. [Jenkins] Pipeline Job 생성
+- Jenkins 접속 -> 새item 클릭
+- 프로젝트 이름: mybatis-db-pipeline
+- Pipeline 선택 후 다음으로
+
+- Pipeline 설정
+- Definition에서 드롭다운으로 Pipeline script from SCM 선택
+- SCM: Git 선택
+- Repository URL: 소스코드가 push된 git 주소
+- Credentials: 추가했던 credentials 선택
+- Branch Specifier: */main
+- Script Path: Jenkinsfile
+
+
 
 
 
