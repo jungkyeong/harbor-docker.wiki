@@ -67,6 +67,10 @@
 - Script Path: Jenkinsfile
 - Lightweight checkout 체크 해제
 
+3. [Jenkins] 빌드 실행
+- 지금 빌드 버튼 클릭
+- 빌드 성공되면 Harbor의 프로젝트에 태그들이 떳는지 확인
+
 
 
 
