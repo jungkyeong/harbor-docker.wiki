@@ -9,18 +9,44 @@
 5. Deployment: ArgoCD가 Kubernetes 클러스터에 접속하여 "Git에 정의된 상태"로 앱을 업데이트(Apply)합니다
 
 ## 구축 단계
+1. git 서버는 하나로 운영해도 되긴 하지만 보통 실무에서는 소스코드를 개발하는 개발용 git 저장소, 프로젝트를 관리하는 배포용 git 저장소 이렇게 2개를 운영함
 
 ### 1. gitlab
-- gitlab에 제작한 소스코드 push
+- gitlab에 제작한 소스코드 개발용 저장소에 push
 
-### 2. Jemkins 솔루션 연동
+### 2. Jenkins 솔루션 연동
 - Jenkins에 gitlab, Harbor 연동 필요
+- Jenkins의 관리화면에 접속하여 gitlab과 harbor의 접근용 credentials를 생성
+- 총 3개의 Credentials를 생성해야 함 (소스코드 개발용 git 저장소, 배포용 git 저장소, Harbor)
 
-**1. Jenkins - Gitlab**
+1. [Jenkins] 연동용 개발용 git 저장소 Credentials 생성
 - Jenkins 접속
 - Jenkins 관리(우측 톱니바퀴 클릭) -> Credentials -> System(파란 글씨 클릭) -> Global credentials(파란 글씨 클릭) -> Add Credentials 클릭
 - Credentials 정보 입력
-  - 
+  - Kind: Username with password (사용자 이름 및 비밀번호 검증 방식)
+  - Username: 사용자 계정 ID
+  - Password: gitlab에서 발급받은 access token 혹은 사용자 계정의 비밀번호
+  - ID: 파이프라인에서 호출할 식별자 (ex. mybatis-cicd-test)
+
+2. [Jenkins] 배포용 git 저장소, Harbor Credentials 생성
+- 위의 방식과 동일하게 Credentials 생성 (Harbor 계정 및 배포용 git 서버)
+
+3. [Jenkins] 플러그인 설치
+- Jenkins 관리 -> Plugins -> Available plugins 
+- Docker Pipeline, GitLab 이라는 이름의 플러그인 검색하여 설치가 안 되어 있다면 체크 후 install 클릭
+- 설치가 끝나고 실행중인 작업이 없으면 jenkins 재시작 클릭
+
+### 3. GitLab 저장소(Repo) 구조 설계 
+- 소스코드 개발용 저장소
+  - Jenkinsfile 제작
+- 배포용 저장소
+
+### 4. 실행 전 사전 구성 사항
+
+
+
+
+
 
 
 
