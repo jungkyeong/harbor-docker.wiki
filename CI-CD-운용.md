@@ -65,10 +65,10 @@
 - Credentials: 추가했던 credentials 선택
 - Branch Specifier: */main
 - Script Path: Jenkinsfile
-- Lightweight checkout 체크 해제
+- Lightweight checkout 체크 해제 후 save 버튼 클릭
 
 3. [Jenkins] 빌드 실행
-- 지금 빌드 버튼 클릭
+- "지금 빌드" 버튼 클릭
 - 빌드 성공되면 Harbor의 프로젝트에 태그들이 떳는지 확인
 
 
