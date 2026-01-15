@@ -65,11 +65,14 @@
 - Credentials: 추가했던 credentials 선택
 - Branch Specifier: */main
 - Script Path: Jenkinsfile
-- Lightweight checkout 체크 해제 후 save 버튼 클릭
+- Lightweight checkout 체크 해제 후 save 버튼 클릭  (셀프 싸인 사용 시)
 
 3. [Jenkins] 빌드 실행
 - "지금 빌드" 버튼 클릭
 - 빌드 성공되면 Harbor의 프로젝트에 태그들이 떳는지 확인
+
+- **참고 사항**
+- gitignore로 수행되는 것들(예를 들어서 DB 테이블 생성이나 인증서 생성 등) docker 빌드 시, 스크립트로 생성되어 포함되게 해야 함
 
 
 
