@@ -65,7 +65,6 @@
 - Credentials: 추가했던 credentials 선택
 - Branch Specifier: */main
 - Script Path: Jenkinsfile
-- Lightweight checkout 해제 (Jenkinsfile API로 가져오는 것이 아니라 git clone 후 가져옴)
 
 
 
