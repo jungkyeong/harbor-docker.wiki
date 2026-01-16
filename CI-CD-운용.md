@@ -113,6 +113,9 @@
 - Namespace: namespace에서 할당했던 이름 (ex. mybatis-test)
 - Sync Option: Auto-Create Namespace 체크
 
+### 3. [ArgoCD] Sync 확인
+- 앱이 생성되면 들어가서 SYNC 버튼 클릭 -> SYNCHRONIZE 버튼 클릭
+
 
 
 - **참고 사항**
