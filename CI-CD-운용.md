@@ -100,8 +100,9 @@
 - 별도의 git 저장소를 만들거나 소스코드가 있는 저장소에 k8s-mainfests, helm-charts이라는 이름으로 된 폴더를 별도로 생성하여 그곳에 yaml 파일들을 제작하여야 함.
 - k8s-mainfests 폴더 생성 및 yaml 파일 작성
 - helm-charts 폴더 생성 및 yaml 파일 작성
+- 해당 파일 작성 후 git에 push 및 Harbor에 올라가 있어야 함
 
-### 2. ArgoCD 애플리케이션 생성
+### 2. [ArgoCD] 애플리케이션 생성
 - New App 클릭 
 - Application Name: namespace에서 할당했던 이름 (ex. mybatis-app)
 - Project: default
