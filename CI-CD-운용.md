@@ -115,6 +115,7 @@
 
 ### 3. [ArgoCD] Sync 확인
 - 앱이 생성되면 들어가서 SYNC 버튼 클릭 -> SYNCHRONIZE 버튼 클릭
+- Sync 중에 fail이 발생하여 상세 정보가 필요한 경우에는 상단의 DETAILS -> EVENTS 버튼을 클릭하여 메세지 확인
 
 
 
