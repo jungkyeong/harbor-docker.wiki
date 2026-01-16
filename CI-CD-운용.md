@@ -117,6 +117,15 @@
 - 앱이 생성되면 들어가서 SYNC 버튼 클릭 -> SYNCHRONIZE 버튼 클릭
 - Sync 중에 fail이 발생하여 상세 정보가 필요한 경우에는 상단의 DETAILS -> EVENTS 버튼을 클릭하여 메세지 확인
 
+### 4. [kubernetis] 동작 확인
+- 쿠버네티스에서 동작 확인
+```
+sudo kubectl get pods -n mybatis-test
+```
+- url 접속 테스트
+- IP:nodePort
+
+
 
 
 - **참고 사항**
