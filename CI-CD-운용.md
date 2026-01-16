@@ -102,7 +102,15 @@
 - helm-charts 폴더 생성 및 yaml 파일 작성
 
 ### 2. ArgoCD 애플리케이션 생성
-- 
+- New App 클릭 
+- Application Name: namespace에서 할당했던 이름 (ex. mybatis-app)
+- Project: default
+- Repasitory url: mainfest가 있는 git 저장소
+- Revision: main
+- Path: yaml이 있는 폴더 경로 ex. k8s-manifests (또는 Helm 사용 시 helm-charts/mybatis-app)
+- Cluster URL: https://kubernetes.default.svc
+- Namespace: namespace에서 할당했던 이름 (ex. mybatis-test)
+- Sync Option: Auto-Create Namespace 체크
 
 
 
