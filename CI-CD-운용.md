@@ -132,6 +132,7 @@
 - Kubernetes NodePort 범위는 30000 ~ 32767
 ```
 sudo kubectl get svc --all-namespaces | grep NodePort
+sudo kubectl get svc --all-namespaces | grep -E "30300|30301|30302"
 ```
 
 
