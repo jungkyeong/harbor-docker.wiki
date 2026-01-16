@@ -86,6 +86,14 @@
 - 빌드 성공되면 Harbor의 프로젝트에 태그들이 떳는지 확인
 
 ## CD
+
+- ArgoCD 에서 Self sign 저장소 등록
+- Settings -> Repositories -> Connect Repo 접근 후 아래와 같이 설정 후 등록
+- Connection method: VIA HTTPS
+- Repository URL: git 저장소 https url
+- Username: 사용자 이름
+- Password: 비밀번호
+- Skip server verification 체크 후 적용
  
 ### 1. Mainfest 제작
 1. [Mainfest] 별도 저장소나 소스코드 저장소 안에 ArgoCD가 감지하여 kubernetis에 서비스 설정을 전달할 mainfest 제작
@@ -93,6 +101,8 @@
 - k8s-mainfests 폴더 생성 및 yaml 파일 작성
 - helm-charts 폴더 생성 및 yaml 파일 작성
 
+### 2. ArgoCD 애플리케이션 생성
+- 
 
 
 
