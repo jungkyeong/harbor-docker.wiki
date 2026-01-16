@@ -125,6 +125,11 @@ sudo kubectl get pods -n mybatis-test
 - url 접속 테스트
 - IP:nodePort
 
+- 소스코드나 설정이 변경되었으면 pod를 재시작 해야 함
+```
+sudo kubectl rollout restart deployment backend -n mybatis-test
+```
+
 
 
 
@@ -143,6 +148,8 @@ sudo kubectl get pods -n mybatis-test
 sudo kubectl get svc --all-namespaces | grep NodePort
 sudo kubectl get svc --all-namespaces | grep -E "30300|30301|30302"
 ```
+
+4. React 는 쿠버네티스로 돌릴 시 개발 모드가 아니라 프로덕션 모드로 돌려야 됨. (메모리 부족 관련으로 개발 모드에서는 실행이 되지 않음)
 
 
 
