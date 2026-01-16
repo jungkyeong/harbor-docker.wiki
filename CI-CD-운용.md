@@ -86,8 +86,15 @@
 - 빌드 성공되면 Harbor의 프로젝트에 태그들이 떳는지 확인
 
 ## CD
+ 
+### 1. Mainfest 제작
+1. [Mainfest] 별도 저장소나 소스코드 저장소 안에 ArgoCD가 감지하여 kubernetis에 서비스 설정을 전달할 mainfest 제작
+- 별도의 git 저장소를 만들거나 소스코드가 있는 저장소에 k8s-mainfests, helm-charts이라는 이름으로 된 폴더를 별도로 생성하여 그곳에 yaml 파일들을 제작하여야 함.
+- k8s-mainfests 폴더 생성 및 yaml 파일 작성
+- helm-charts 폴더 생성 및 yaml 파일 작성
 
-### 
+
+
 
 - **참고 사항**
 - gitignore로 수행되는 것들(예를 들어서 DB 테이블 생성이나 인증서 생성 등) docker 빌드 시, 스크립트로 생성되어 포함되게 해야 함
