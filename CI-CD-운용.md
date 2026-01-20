@@ -154,6 +154,20 @@ sudo kubectl get svc --all-namespaces | grep -E "30300|30301|30302"
 5. Jenkins가 Docker 소캣을 허용해야 함.
 - Jenkins 도커 파일에 user: root 옵션이 추가되어 있거나 sudo chmod 666 /var/run/docker.sock 명령을 통하여 소캣 허용을 해야 함
 
+6. Harbor SSL 오류
+- 해당 메세지 발생 시
+```
+Error response from daemon: Get "https://192.168.0.12:7801/v2/": tls: failed to verify certificate: x509: certificate signed by unknown authority
+```
+- 아래와 같이 수행
+```
+echo '{"insecure-registries":["192.168.0.12:7801"]}' | sudo tee /etc/docker/daemon.json
+sudo systemctl restart docker
+cd /home/git/Docker/jenkins-compose
+docker-compose restart
+```
+
+
 
 
 
