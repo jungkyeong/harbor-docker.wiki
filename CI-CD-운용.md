@@ -151,6 +151,9 @@ sudo kubectl get svc --all-namespaces | grep -E "30300|30301|30302"
 
 4. React 는 쿠버네티스로 돌릴 시 개발 모드가 아니라 프로덕션 모드로 돌려야 됨. (메모리 부족 관련으로 개발 모드에서는 실행이 되지 않음)
 
+5. Jenkins가 Docker 소캣을 허용해야 함.
+- Jenkins 도커 파일에 user: root 옵션이 추가되어 있거나 sudo chmod 666 /var/run/docker.sock 명령을 통하여 소캣 허용을 해야 함
+
 
 
 
