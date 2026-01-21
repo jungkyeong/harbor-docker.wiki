@@ -127,7 +127,7 @@ sudo kubectl get pods -n mybatis-test
 
 - 소스코드나 설정이 변경되었으면 pod를 재시작 해야 함
 ```
-sudo kubectl rollout restart deployment backend -n mybatis-test
+sudo kubectl rollout restart deployment -n mybatis-test
 ```
 
 
