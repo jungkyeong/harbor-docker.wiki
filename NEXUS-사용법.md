@@ -7,7 +7,7 @@
 ## 절차
 ### 1. 외부망에서 라이브러리 파일 준비
 
-#### 단일 파일 다운로
+#### 단일 파일 다운로드
 1. 아래의 페이지에 접속하여 jar과 pom 파일 다운로드
 ```
 https://repo1.maven.org/maven2/
@@ -23,7 +23,17 @@ https://repo1.maven.org/maven2/
             <version>1.78.1</version>
             <scope>provided</scope>
         </dependency>
-``` 
+```
+
+- 이중에 다운로드 받아야 할 파일은 bcprov-jdk18on-1.78.1.jar, bcprov-jdk18on-1.78.1.pom, bcprov-jdk18on-1.78.1-sources.jar(선택)
+
+3. 파일 설명
+- bcprov-jdk18on-1.78.1.jar: 실행 파일
+- bcprov-jdk18on-1.78.1.pom: 라이브러리에 대한 메타데이터
+- bcprov-jdk18on-1.78.1-sources.jar: 소스코드 파일로써 개발 시 내부 로직을 보고 싶다면 추가
+- asc: 디지털 서명 파일이며 Nexus에 업로드 시, 알아서 생성해주기 때문에 불필요
+- .md5, .sha1, .sha256: 다운로드 중, 파일이 깨지지 않았는지 확인하기 위한 해시값 파일
+-javadoc.jar: 도움말 파일 
 
 
 ### 2. Nexus 저장소 생성
