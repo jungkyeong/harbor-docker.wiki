@@ -66,6 +66,15 @@ https://repo1.maven.org/maven2/
         </repository>
     </repositories>
 
+    <dependencies>
+        <!-- BouncyCastle: download from Nexus -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.78.1</version>
+        </dependency>
+    </dependencies>
+
 ```
 
 4. settings.xml 수정
