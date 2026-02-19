@@ -47,6 +47,7 @@ https://repo1.maven.org/maven2/
 
 ### 3. 라이브러리 수동 업로드
 - 외부망에서 가져온 파일을 Nexus에 업로드
+1. Browse -> 저장소 Name 클릭 -> Upload component -> Choose file에 다운로드했던 파일을 선택하여 집어넣으면 등록됨
 
 ### 4. 소스코드 Nexus 연결 설정
 
