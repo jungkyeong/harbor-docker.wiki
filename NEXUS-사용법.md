@@ -1,7 +1,7 @@
 
-
 # nexus 사용법
 
+### 대시보드 구성
 
 ### 소스코드에서 설정
 - settings.xml, 및 pom.xml 수정
