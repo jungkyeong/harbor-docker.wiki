@@ -60,3 +60,92 @@ https://repo1.maven.org/maven2/
     </distributionManagement>
 
 ```
+
+
+### 참고
+```
+1단계: 외부망에서 라이브러리 파일 준비
+Nexus에 수동으로 등록하려면 해당 라이브러리의 **실제 파일(.jar)**과 **메타데이터(.pom)**가 모두 필요합니다.
+
+Maven Central 접속: https://repo1.maven.org/maven2/ 접속
+
+경로 이동: org/bouncycastle/bcprov-jdk18on/1.78/ 경로로 이동
+
+파일 다운로드: 아래 두 파일을 반드시 다운로드합니다.
+
+bcprov-jdk18on-1.78.jar
+
+bcprov-jdk18on-1.78.pom (의존성 정의 파일)
+
+2단계: 폐쇄망 Nexus 설정 (Blob Store & Repository)
+파일을 옮기기 전, Nexus 내부에 저장 공간을 먼저 생성합니다.
+
+① Blob Store 생성 (데이터 창고)
+경로: Admin(톱니바퀴) > Repository > Blob Stores
+
+생성: Create blob store > Type: File
+
+Name: internal-storage (자유롭게 입력)
+
+설명: 실제 바이너리 파일이 하드 디스크의 어느 위치에 저장될지 정의하는 단계입니다.
+
+② Hosted Repository 생성 (사설 저장소)
+경로: Admin > Repository > Repositories
+
+생성: Create repository > maven2 (hosted) 선택
+
+주의: proxy가 아닌 hosted를 선택해야 폐쇄망에서 직접 파일을 가질 수 있습니다.
+
+Name: internal-maven-release
+
+Blob store: 위에서 만든 internal-storage 선택
+
+Deployment policy: Allow redeploy (동일 버전 재업로드 허용)
+
+3단계: 라이브러리 수동 업로드
+외부망에서 가져온 파일을 폐쇄망 Nexus에 등록합니다.
+
+메뉴 이동: 왼쪽 상단 Upload (박스 아이콘) 클릭
+
+대상 선택: 위에서 만든 internal-maven-release 클릭
+
+파일 등록:
+
+Select file: bcprov-jdk18on-1.78.jar 선택
+
+POM File 체크: Generate a POM file 체크를 해제하고, 다운로드한 bcprov-jdk18on-1.78.pom 파일을 선택합니다. (이게 훨씬 정확합니다.)
+
+완료: Upload 버튼 클릭
+
+4단계: 개발자 PC(pom.xml) 설정
+이제 인터넷 없이 Nexus 서버만 바라보도록 프로젝트를 설정합니다.
+
+Nexus URL 복사: Repositories 메뉴에서 만든 저장소를 클릭해 URL을 복사합니다.
+
+pom.xml 수정:
+
+XML
+<repositories>
+    <repository>
+        <id>internal-nexus</id>
+        <name>Internal Private Nexus</name>
+        <url>http://[NEXUS_IP]:8081/repository/internal-maven-release/</url>
+        <releases><enabled>true</enabled></releases>
+        <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk18on</artifactId>
+        <version>1.78</version>
+    </dependency>
+</dependencies>
+💡 추가 팁: 관리 포인트
+일괄 업로드: 파일이 너무 많다면 UI보다는 curl 명령어나 mvn deploy:deploy-file 명령어를 스크립트로 짜서 업로드하는 것이 빠릅니다.
+
+Group Repository: 만약 여러 개의 Hosted 리포지토리를 만들었다면, 이를 하나로 묶어주는 **maven2 (group)**을 만들어 개발자에게 배포하세요. URL 관리가 훨씬 쉬워집니다.
+
+이 절차대로 진행하시다가 막히는 부분(예: 권한 에러, URL 접속 불가 등)이 있으면 바로 말씀해 주세요! 서포트해 드릴게요.
+```
