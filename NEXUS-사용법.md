@@ -59,33 +59,44 @@ https://repo1.maven.org/maven2/
 
 3. pom.xml 수정
 ```
-    <!-- Nexus Repository: dependency download source -->
-    <repositories>
+     <repositories>
         <repository>
             <id>nexus-releases</id>
-            <url>http://192.168.0.12:15706/repository/maven-releases/</url>
-        </repository>
-        <repository>
-            <id>nexus-snapshots</id>
-            <url>http://192.168.0.12:15706/repository/maven-snapshots/</url>
-            <snapshots><enabled>true</enabled></snapshots>
+            <url>http://192.168.0.12:15706/repository/test-maven-group/</url>
         </repository>
     </repositories>
 
-    <!-- Nexus Repository: mvn deploy upload target -->
-    <distributionManagement>
-        <repository>
-            <id>nexus-releases</id>
-            <url>http://192.168.0.12:15706/repository/maven-releases/</url>
-        </repository>
-        <snapshotRepository>
-            <id>nexus-snapshots</id>
-            <url>http://192.168.0.12:15706/repository/maven-snapshots/</url>
-        </snapshotRepository>
-    </distributionManagement>
-
 ```
 
+4. settings.xml 수정
+```
+<settings>
+    <!-- Maven Central을 Nexus로 대체 (인터넷 차단 시뮬레이션) 
+    rm -rf ~/.m2/repository/org/bouncycastle
+    mvn dependency:resolve -s /home/user/jks/workspace/nexus-test/settings.xml
+    -->
+    <mirrors>
+        <mirror>
+            <id>nexus</id>
+            <mirrorOf>*</mirrorOf>
+            <url>http://192.168.0.12:15706/repository/test-maven-group/</url>
+        </mirror>
+    </mirrors>
+
+    <servers>
+        <server>
+            <id>nexus-releases</id>
+            <username>admin</username>
+            <password>qwer1234</password>
+        </server>
+        <server>
+            <id>nexus-snapshots</id>
+            <username>admin</username>
+            <password>qwer1234</password>
+        </server>
+    </servers>
+</settings>
+```
 
 ### 참고
 ```
