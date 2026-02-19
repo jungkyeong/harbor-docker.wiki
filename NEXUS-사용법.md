@@ -59,6 +59,7 @@ https://repo1.maven.org/maven2/
 
 3. pom.xml 수정
 ```
+     <!-- Nexus Repository: dependency download source -->
      <repositories>
         <repository>
             <id>nexus-releases</id>
