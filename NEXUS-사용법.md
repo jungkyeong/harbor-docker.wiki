@@ -6,10 +6,25 @@
 
 ## 절차
 ### 1. 외부망에서 라이브러리 파일 준비
-- 아래의 페이지에 접속하여 jar과 pom 파일 다운로드
+
+#### 단일 파일 다운로
+1. 아래의 페이지에 접속하여 jar과 pom 파일 다운로드
 ```
 https://repo1.maven.org/maven2/
 ```
+2. 예시
+- 아래 링크로 접속하려 하는 경우 이렇게 구성됨
+- https://repo1.maven.org/maven2/org/bouncycastle/bcprov-jdk18on/1.78.1/
+
+```
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.78.1</version>
+            <scope>provided</scope>
+        </dependency>
+``` 
+
 
 ### 2. Nexus 저장소 생성
 - Blob Store 생성
