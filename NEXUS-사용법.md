@@ -37,15 +37,18 @@ https://repo1.maven.org/maven2/
 
 
 ### 2. Nexus 저장소 생성
-- Blob Store 생성
-- Hosted Repository 생성
+1. Nexus 프록시 저장소 만들기
+- Settings -> Repositories -> Create repository -> maven2(proxy) 생성
+- Remote storage: https://repo1.maven.org/maven2/
+
+2. Nexus 그룹 만들기
+- Settings -> Repositories -> Create repository -> maven2(group) 생성
+- 그룹의 Membrt repositories의 Members에 추가 후 save
 
 ### 3. 라이브러리 수동 업로드
 - 외부망에서 가져온 파일을 Nexus에 업로드
 
 ### 4. 소스코드 Nexus 연결 설정
-
-### 대시보드 구성
 
 ### 소스코드에서 설정
 - settings.xml, 및 pom.xml 수정
