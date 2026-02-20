@@ -35,6 +35,8 @@ https://repo1.maven.org/maven2/
 - .md5, .sha1, .sha256: 다운로드 중, 파일이 깨지지 않았는지 확인하기 위한 해시값 파일
 -javadoc.jar: 도움말 파일 
 
+#### 다중 파일 다운로드
+1. nexus-upload-script git 저장소 참고
 
 ### 2. Nexus 저장소 생성
 1. Nexus 프록시 저장소 만들기
